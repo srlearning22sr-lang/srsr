@@ -1,0 +1,242 @@
+/* override-black.css
+   High-specificity, !important fallbacks to enforce a black theme.
+   Place AFTER all other stylesheets. */
+
+:root {
+  --site-primary: #9b59b6 !important;    /* purple accent */
+  --site-secondary: #121212 !important;  /* dark sections */
+  --site-light: #ffffff !important;      /* text */
+  --site-dark: #000000 !important;       /* background */
+}
+
+/* Global reset/enforcement */
+html, body, :root {
+  background-color: var(--site-dark) !important;
+  color: var(--site-light) !important;
+}
+
+/* Make sure backgrounds text & borders follow theme */
+*,
+*::before,
+*::after {
+  background-color: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  border-color: rgba(255,255,255,0.06) !important;
+}
+
+/* Enforce body / containers */
+body, .container, .site-wrapper, main, header, footer, section {
+  background-color: var(--site-dark) !important;
+  color: var(--site-light) !important;
+}
+
+/* Typical framework components to override */
+.navbar, .navbar-nav, .navbar-brand, .nav-link, .dropdown-menu,
+.card, .card-body, .jumbotron, .hero, .hero-section,
+.section, .section-bg, .bg-light, .bg-white {
+  background-color: var(--site-secondary) !important;
+  color: var(--site-light) !important;
+}
+
+/* Buttons */
+.btn, button, input[type="button"], input[type="submit"], .btn-link {
+  background-color: var(--site-primary) !important;
+  color: var(--site-light) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  box-shadow: none !important;
+}
+
+/* Primary button variants often used in frameworks */
+.btn-primary, .btn.btn-primary {
+  background-color: var(--site-primary) !important;
+  color: var(--site-light) !important;
+  border-color: transparent !important;
+}
+
+/* Links */
+a, a:link, a:visited {
+  color: var(--site-primary) !important;
+  text-decoration: none !important;
+}
+a:hover, a:focus {
+  color: var(--site-light) !important;
+  text-decoration: underline !important;
+}
+
+/* Cards / Portfolio items */
+.portfolio-item, .portfolio, .project-card, .card {
+  background: linear-gradient(180deg, #070707 0%, var(--site-secondary) 100%) !important;
+  color: var(--site-light) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+/* Portfolio hover overlay enforcement */
+.portfolio-item .portfolio-btn,
+.portfolio-item .overlay, .overlay-btn {
+  background: rgba(0,0,0,0.8) !important;
+  color: var(--site-light) !important;
+  opacity: 1 !important;
+}
+
+/* Progress bars */
+.progress, .progress-bar {
+  background: #070707 !important;
+}
+.progress .progress-bar {
+  background: var(--site-primary) !important;
+}
+
+/* Spinner override */
+#spinner, .spinner-border, .spinner {
+  background: transparent !important;
+  color: var(--site-primary) !important;
+}
+
+/* Title accents */
+.title, h1, h2, h3, h4, h5, h6 {
+  color: var(--site-light) !important;
+  text-shadow: none !important;
+}
+
+/* Small-screen fix (common Bootstrap overrides) */
+@media (max-width: 991.98px) {
+  .sticky-lg-top.vh-100 {
+    height: 100% !important;
+    background-color: var(--site-dark) !important;
+  }
+}
+
+/* Back-to-top */
+.back-to-top {
+  background: var(--site-secondary) !important;
+  color: var(--site-primary) !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+/* Force readable form fields */
+input, textarea, select {
+  background: #0b0b0b !important;
+  color: var(--site-light) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+}
+
+/* Images that are used as backgrounds — provide fallback overlay */
+.bg-image, .img-cover {
+  background-color: var(--site-secondary) !important;
+  mix-blend-mode: normal !important;
+}
+
+/* Specificity double-up: in case inline framework rules are stronger */
+body.override-theme * { background-color: transparent !important; }
+body.override-theme, body.override-theme .container { background-color: var(--site-dark) !important; color: var(--site-light) !important; }
+
+/* Accessibility: ensure focus visible */
+:focus { outline: 2px dashed var(--site-primary) !important; outline-offset: 2px !important; }
+
+/* End of override file */
+/* ===== FIX: Social Media Icons ===== */
+
+/* Reset icons to their real brand colors */
+a.btn-square i.fab.fa-instagram {
+  color: #E4405F !important; /* Instagram pink-red */
+}
+
+a.btn-square i.fab.fa-facebook {
+  color: #1877F2 !important; /* Facebook blue */
+}
+
+a.btn-square i.fab.fa-linkedin {
+  color: #0077B5 !important; /* LinkedIn blue */
+}
+
+a.btn-square i.fab.fa-twitter {
+  color: #1DA1F2 !important; /* Twitter blue */
+}
+
+a.btn-square i.fab.fa-github {
+  color: #ffffff !important; /* GitHub white */
+}
+
+a.btn-square i.fas.fa-envelope,
+a.btn-square i.fab.fa-google {
+  color: #EA4335 !important; /* Gmail/Google red */
+}
+
+/* Optional: white on hover for nice effect */
+a.btn-square:hover i {
+  color: #ffffff !important;
+  transition: color 0.3s ease;
+}
+
+/* Ensure the button itself stays dark gray, not purple */
+a.btn-square {
+  background: var(--site-secondary) !important;
+  border: none !important;
+  transition: background 0.3s ease;
+}
+
+a.btn-square:hover {
+  background: var(--site-primary) !important;
+}
+/* ===== FIX: Download Buttons ===== */
+
+/* Target buttons or links that have text like "Download CV" or "Download Profile" */
+a.btn-download,
+button.btn-download {
+  background: var(--site-secondary) !important; /* dark gray/black */
+  color: var(--site-light) !important;          /* white text */
+  border: 2px solid var(--site-primary) !important; /* purple border */
+  padding: 8px 18px !important;
+  border-radius: 6px !important;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+a.btn-download:hover,
+button.btn-download:hover {
+  background: var(--site-primary) !important;  /* purple background */
+  color: var(--site-light) !important;         /* white text */
+  border-color: var(--site-primary) !important;
+}
+
+/* If you’re using normal .btn.btn-primary for other places, this will separate them cleanly */
+.btn.btn-primary {
+  background: var(--site-primary) !important;
+  color: var(--site-light) !important;
+}
+
+/* Optional: keep spacing consistent between download buttons */
+.btn-download + .btn-download {
+  margin-left: 10px;
+}
+/* ===== Fix for Download Buttons ===== */
+.btn-download {
+  background-color: var(--site-secondary) !important;
+  color: var(--site-light) !important;
+  border: 2px solid var(--site-primary) !important;
+  padding: 10px 25px !important;
+  border-radius: 8px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  display: inline-block;
+  letter-spacing: 0.5px;
+}
+
+/* Hover effect */
+.btn-download:hover {
+  background-color: var(--site-primary) !important;
+  color: var(--site-light) !important;
+  box-shadow: 0 0 10px var(--site-primary);
+}
+
+/* Optional: Space between multiple download buttons */
+.btn-download + .btn-download {
+  margin-left: 10px;
+}
